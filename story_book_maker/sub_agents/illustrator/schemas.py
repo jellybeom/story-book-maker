@@ -5,7 +5,7 @@ output_schema로 LLM의 응답 구조를 강제하고,
 output_key("illustrator_output")를 통해 ADK 세션 state에 저장됩니다.
 
 Classes:
-    IllustratorPageOutput: 생성된 이미지와 페이지 텍스트 메타데이터.
+    IllustratorPageOutput: 생성된 이미지의 페이지 번호와 Artifact 파일명.
     IllustratorOutput: 5페이지 전체 일러스트 결과 (IllustratorPageOutput 리스트 포함).
 """
 
@@ -25,13 +25,11 @@ class IllustratorPageOutput(BaseModel):
     image_artifact_id: str = Field(
         description=("Artifact로 저장된 이미지의 파일명. " "예: 'page_1_image.jpeg'"),
     )
-    text: str = Field(
-        description="해당 페이지의 동화 텍스트. story_writer_output의 text 값을 그대로 사용합니다.",
-    )
 
 
 class IllustratorOutput(BaseModel):
-    """IllustratorAgent의 최종 출력 — 전체 페이지 일러스트 결과.
+    """
+    IllustratorAgent의 최종 출력 — 전체 페이지 일러스트 결과.
 
     ADK 세션 state의 ``illustrator_output`` 키에 저장됩니다.
     """
